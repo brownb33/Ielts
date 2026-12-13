@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>IELTS Hub – Nền tảng luyện thi IELTS</title>
+<meta name="claude:search" content="Nền tảng luyện thi IELTS tối giản gồm dashboard, luyện Listening, Speaking (ghi âm), Reading, Writing, flashcard từ vựng và lộ trình phát triển. Dữ liệu minh họa được gắn nhãn rõ, bài làm lưu trong trình duyệt. Giống một ứng dụng EdTech học ngoại ngữ.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--pri:#1E3A5F;--sec:#5B8DEF;--acc:#A8C3B0;--bg:#F8FAFC;--sf:#fff;--tx:#1F2937;--tx2:#64748B;--bd:#E2E8F0;--ok:#16A34A;--err:#DC2626;--soft:#EEF3FB;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pri:#8FB0E0;--sec:#7BA3F5;--bg:#0F172A;--sf:#1E293B;--tx:#E5E7EB;--tx2:#94A3B8;--bd:#334155;--soft:#233047;--ok:#4ADE80;--err:#F87171;color-scheme:dark}}
+:root[data-theme=dark]{--pri:#8FB0E0;--sec:#7BA3F5;--bg:#0F172A;--sf:#1E293B;--tx:#E5E7EB;--tx2:#94A3B8;--bd:#334155;--soft:#233047;--ok:#4ADE80;--err:#F87171;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font:15px/1.6 Inter,Roboto,system-ui,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh}
+nav{width:232px;background:var(--sf);border-right:1px solid var(--bd);padding:20px 12px;position:sticky;top:0;height:100vh;flex-shrink:0}
+.logo{font-weight:700;color:var(--pri);font-size:18px;padding:0 10px 18px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--tx2);padding:10px;border-radius:8px;font:inherit;cursor:pointer;text-align:left}
+nav button:hover{background:var(--soft)}nav button.on{background:var(--soft);color:var(--pri);font-weight:600}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+main{flex:1;padding:28px;max-width:1100px;min-width:0}
+h1{font-size:24px;margin:0 0 4px;color:var(--pri)}h2{font-size:17px;margin:0 0 10px}.mut{color:var(--tx2);font-size:13px}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.05);margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.stat b{display:block;font-size:26px;color:var(--pri)}
+.btn{background:var(--pri);color:var(--sf);border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn:hover{opacity:.9}.btn.g{background:var(--soft);color:var(--pri)}.btn:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--sec);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin:12px 0;flex-wrap:wrap}.tabs button{border:1px solid var(--bd);background:var(--sf);color:var(--tx);padding:6px 14px;border-radius:999px;cursor:pointer;font:inherit}.tabs .on{background:var(--pri);color:var(--sf);border-color:var(--pri)}
+.bar{height:8px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sec)}
+textarea,select,input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx)}
+textarea{min-height:240px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.two>.card{max-height:70vh;overflow:auto}
+.q{padding:10px 0;border-top:1px solid var(--bd)}.q label{margin-right:12px;cursor:pointer}
+.ok{color:var(--ok)}.er{color:var(--err)}.ex{background:var(--soft);padding:8px 12px;border-radius:8px;margin-top:6px;font-size:13px}
+mark{background:#FDE68A;color:#1F2937}
+.fc{min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer}
+.tag{font-size:12px;background:var(--soft);color:var(--pri);padding:2px 8px;border-radius:999px}
+.top{display:flex;justify-content:flex-end;gap:8px;margin-bottom:8px}
+@media(max-width:760px){body{flex-direction:column}nav{width:100%;height:auto;position:static;display:flex;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--bd)}nav .logo{display:none}nav button{width:auto;white-space:nowrap}main{padding:16px}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Điều hướng chính"><div class="logo">IELTS Hub</div><div id="nav" style="display:contents"></div></nav>
+<main><div class="top"><button class="btn g" id="th">Giao diện sáng/tối</button></div><div id="v"></div></main>
+<script>
+const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',ear:'<path d="M3 14v-2a9 9 0 0118 0v2M3 14h4v6H3zM17 14h4v6h-4z"/>',mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v4"/>',book:'<path d="M4 4h7a3 3 0 013 3v13a2 2 0 00-2-2H4zM20 4h-6"/>',pen:'<path d="M12 20h9M16 3l5 5L8 21H3v-5z"/>',card:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+const NAV=[['dash','Dashboard','home'],['listen','Listening','ear'],['speak','Speaking','mic'],['read','Reading','book'],['write','Writing','pen'],['vocab','Từ vựng','card'],['road','Lộ trình & tính năng','list']];
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem('ielts:v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ielts:v1',JSON.stringify(S))}catch(e){}};
+let timers=[];const clearT=()=>{timers.forEach(clearInterval);timers=[];speechSynthesis&&speechSynthesis.cancel();if(rec&&rec.state!='inactive')rec.stop()};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function timer(el,sec,up,done){let t=up?0:sec;el.textContent=fmt(t);const id=setInterval(()=>{t+=up?1:-1;el.textContent=fmt(t);if(!up&&t<=0){clearInterval(id);done&&done()}},1000);timers.push(id);return id}
+function go(v){clearT();document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==v));S.view=v;save();$('#v').innerHTML='';V[v]();scrollTo(0,0)}
+$('#nav').innerHTML=NAV.map(n=>`<button data-v="${n[0]}">${ic(n[2])}${n[1]}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');b&&go(b.dataset.v)};
+$('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()=='#0F172A';r.dataset.theme=d?'light':'dark'};
+
+/* ---- content (tự biên soạn) ---- */
+const READ={title:'Urban Green Spaces',text:['Over the past two decades, many cities have invested in public parks and rooftop gardens. Planners argue that such spaces lower summer temperatures by shading pavements and releasing moisture into the air.','A survey of 2,000 residents in one mid-sized city found that people living within 300 metres of a park exercised more often than those living further away. However, the researchers noted that income also differed between the two groups.','Critics claim that new parks can raise nearby property prices, pushing out long-term tenants. Some councils now require developers to reserve a share of new housing at lower rents.'],
+q:[['Green spaces can reduce summer temperatures.','TRUE','Đoạn 1 nói rõ công viên và vườn mái làm giảm nhiệt độ mùa hè.'],['The survey covered residents of several large cities.','FALSE','Khảo sát chỉ thực hiện ở một thành phố cỡ trung.'],['Parks are the main reason residents exercise more.','NOT GIVEN','Bài chỉ nêu mối liên hệ và lưu ý thu nhập khác nhau; không khẳng định nguyên nhân chính.'],['Some councils ask developers to provide lower-rent homes.','TRUE','Đoạn 3: một số hội đồng yêu cầu dành một phần nhà ở giá thấp.']]};
+const LIS={script:'Receptionist: Good morning, Riverside Language Centre. Caller: Hi, I would like to join the evening course. Receptionist: Certainly. The course starts on the fourteenth of March and runs on Tuesdays and Thursdays. Caller: What time does it begin? Receptionist: Class starts at six thirty and finishes at eight. Caller: And the fee? Receptionist: It is two hundred and forty pounds, including materials.',
+q:[['Course starts on (date)?','14 March',['14 march','march 14','14th march','14th of march']],['Evening classes are held on Tuesdays and ...','Thursdays',['thursday','thursdays']],['Class start time?','6:30',['6:30','6.30','18:30','six thirty']],['Fee (£)?','240',['240','£240']]]};
+const SPK={1:['Do you work or are you a student?','What do you usually do on weekends?','Tell me about your hometown.'],2:['Describe a book you enjoyed reading. You should say: what it was, who wrote it, what it was about, and explain why you enjoyed it.'],3:['Why do some people prefer reading on screens?','How might libraries change in the future?']};
+const WR={1:'The table below shows the percentage of households with internet access in three countries in 2005 and 2020. Summarise the information by selecting and reporting the main features. Write at least 150 words.',2:'Some people think universities should focus on academic subjects, while others believe practical skills are more important. Discuss both views and give your own opinion. Write at least 250 words.'};
+const VOC=[['sustainable','/səˈsteɪnəbl/','bền vững','Sustainable transport reduces pollution.'],['mitigate','/ˈmɪtɪɡeɪt/','giảm nhẹ','Trees help mitigate the effects of heat.'],['deteriorate','/dɪˈtɪəriəreɪt/','xấu đi','Air quality has deteriorated in the city centre.'],['significant','/sɪɡˈnɪfɪkənt/','đáng kể','There was a significant rise in prices.'],['allocate','/ˈæləkeɪt/','phân bổ','The council allocated funds to schools.'],['inevitable','/ɪnˈevɪtəbl/','không thể tránh','Some change is inevitable.']];
+
+const V={
+dash(){const sk=[['Listening',6.5],['Reading',7],['Writing',5.5],['Speaking',6]];
+$('#v').innerHTML=`<h1>Xin chào, bạn học!</h1><p class="mut">Dữ liệu trên Dashboard là <b>dữ liệu minh họa</b>, chưa phải kết quả học thật của bạn.</p>
+<div class="grid"><div class="card stat"><span class="mut">Band mục tiêu</span><b>7.0</b></div><div class="card stat"><span class="mut">Chuỗi ngày học (minh họa)</span><b>5 ngày</b></div><div class="card stat"><span class="mut">Học tuần này (minh họa)</span><b>6 giờ 20 phút</b></div><div class="card stat"><span class="mut">Từ đã học (thật)</span><b>${Object.keys(S.box||{}).length}</b></div></div>
+<div class="card"><h2>Tiến độ 4 kỹ năng (minh họa)</h2>${sk.map(s=>`<div style="margin:10px 0"><div style="display:flex;justify-content:space-between"><span>${s[0]}</span><span class="mut">${s[1]}</span></div><div class="bar" role="progressbar" aria-valuenow="${s[1]}" aria-valuemax="9"><i style="width:${s[1]/9*100}%"></i></div></div>`).join('')}</div>
+<button class="btn" id="cl">Tiếp tục học: ${({listen:'Listening',speak:'Speaking',read:'Reading',write:'Writing',vocab:'Từ vựng'})[S.last]||'Reading'}</button>`;
+$('#cl').onclick=()=>go(S.last||'read')},
+
+listen(){S.last='listen';let r=0;const sp=speechSynthesis;
+$('#v').innerHTML=`<h1>Listening – Part 1</h1><p class="mut">Form Completion. Âm thanh được đọc bằng giọng tổng hợp của trình duyệt (chưa có file audio thật; xem mục Lộ trình).</p>
+<div class="card"><button class="btn" id="pl">Phát</button> <button class="btn g" id="pa">Tạm dừng</button> <button class="btn g" id="rw">Nghe lại từ đầu</button>
+<label style="margin-left:12px">Âm lượng <input type="range" id="vol" min="0" max="1" step=".1" value="1"></label></div>
+<div class="card" id="qs">${LIS.q.map((q,i)=>`<div class="q"><label for="a${i}">${i+1}. ${q[0]}</label><input type="text" id="a${i}" autocomplete="off"><div id="e${i}"></div></div>`).join('')}<button class="btn" id="sb">Nộp bài</button> <span id="sc"></span></div>`;
+const say=()=>{sp.cancel();const u=new SpeechSynthesisUtterance(LIS.script);u.lang='en-GB';u.volume=+$('#vol').value;sp.speak(u)};
+$('#pl').onclick=()=>sp.paused?sp.resume():(sp.speaking||say());$('#pa').onclick=()=>sp.pause();$('#rw').onclick=say;
+$('#sb').onclick=()=>{r=0;LIS.q.forEach((q,i)=>{const v=$('#a'+i).value.trim().toLowerCase(),ok=q[2].includes(v);r+=ok;$('#e'+i).innerHTML=`<div class="ex ${ok?'ok':'er'}">${ok?'Đúng':'Sai'} – Đáp án: ${q[1]}</div>`});$('#sc').textContent=`Điểm: ${r}/${LIS.q.length}`}},
+
+speak(){S.last='speak';let p=1;
+$('#v').innerHTML=`<h1>Speaking</h1><div class="tabs" id="pt">${[1,2,3].map(n=>`<button data-p="${n}">Part ${n}</button>`).join('')}</div>
+<div class="card"><h2 id="qt"></h2><p>Đồng hồ: <b id="tm">00:00</b> <span class="mut" id="tl"></span></p>
+<button class="btn g" id="pr">Bắt đầu chuẩn bị (60 giây)</button> <button class="btn" id="rc">Bắt đầu ghi âm</button> <button class="btn g" id="st" disabled>Dừng</button>
+<p id="ms" class="mut" role="status"></p><audio id="au" controls hidden></audio></div>
+<div class="grid"><div class="card"><h2>Ghi chú ý tưởng</h2><textarea id="nt" style="min-height:110px"></textarea></div>
+<div class="card"><h2>Tự đánh giá (4 tiêu chí)</h2>${['Fluency and Coherence','Lexical Resource','Grammatical Range and Accuracy','Pronunciation'].map(c=>`<div style="margin:6px 0">${c}<select aria-label="${c}"><option>Chưa chọn</option>${[5,5.5,6,6.5,7,7.5,8].map(x=>`<option>${x}</option>`).join('')}</select></div>`).join('')}<p class="mut">Điểm tự chấm, không phải điểm IELTS chính thức. Chấm bằng AI cần backend.</p></div></div>`;
+const show=()=>{$('#qt').textContent=SPK[p][Math.floor(Math.random()*SPK[p].length)];document.querySelectorAll('#pt button').forEach(b=>b.classList.toggle('on',b.dataset.p==p))};show();
+$('#pt').onclick=e=>{if(e.target.dataset.p){p=+e.target.dataset.p;show()}};
+$('#nt').value=S.note||'';$('#nt').oninput=e=>{S.note=e.target.value;save()};
+$('#pr').onclick=()=>{$('#tl').textContent='Chuẩn bị';timer($('#tm'),60,false,()=>{$('#tl').textContent='Hết giờ chuẩn bị'})};
+$('#rc').onclick=async()=>{try{const st=await navigator.mediaDevices.getUserMedia({audio:true});rec=new MediaRecorder(st);const ch=[];rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const a=$('#au');a.src=URL.createObjectURL(new Blob(ch));a.hidden=false;$('#ms').textContent='Đã ghi xong. Bản ghi chỉ nằm trong trình duyệt của bạn.'};rec.start();$('#tl').textContent='Đang ghi';timer($('#tm'),0,true);$('#rc').disabled=false;$('#st').disabled=false;$('#ms').textContent='Đang ghi âm...'}catch(e){$('#ms').textContent='Không thể truy cập micro. Hãy cấp quyền micro trong trình duyệt, hoặc thiết bị không hỗ trợ.'}};
+$('#st').onclick=()=>{rec&&rec.state!='inactive'&&rec.stop();clearT();$('#st').disabled=true}},
+
+read(){S.last='read';
+$('#v').innerHTML=`<h1>Reading – ${READ.title}</h1><p>Thời gian: <b id="tm"></b> <span class="mut">· Bôi đen văn bản rồi bấm “Highlight”. Câu trả lời tự lưu.</span> <button class="btn g" id="hl">Highlight</button></p>
+<div class="two"><div class="card" id="ps">${READ.text.map(t=>`<p>${t}</p>`).join('')}</div>
+<div class="card"><h2>True / False / Not Given</h2>${READ.q.map((q,i)=>`<div class="q"><div>${i+1}. ${q[0]}</div>${['TRUE','FALSE','NOT GIVEN'].map(o=>`<label><input type="radio" name="r${i}" value="${o}" ${(S.rd||{})[i]==o?'checked':''}> ${o}</label>`).join('')}<div id="x${i}"></div></div>`).join('')}<button class="btn" id="sb">Nộp bài</button> <span id="sc"></span></div></div>`;
+timer($('#tm'),20*60,false,()=>$('#sb').click());
+$('#hl').onclick=()=>{const s=getSelection();if(s.rangeCount&&!s.isCollapsed&&$('#ps').contains(s.anchorNode)){const m=document.createElement('mark');try{s.getRangeAt(0).surroundContents(m)}catch(e){}s.removeAllRanges()}};
+$('#v').onchange=e=>{if(e.target.name&&e.target.name[0]=='r'){S.rd=S.rd||{};S.rd[e.target.name.slice(1)]=e.target.value;save()}};
+$('#sb').onclick=()=>{let r=0;READ.q.forEach((q,i)=>{const ok=(S.rd||{})[i]==q[1];r+=ok;$('#x'+i).innerHTML=`<div class="ex ${ok?'ok':'er'}">${ok?'Đúng':'Sai'} – Đáp án: ${q[1]}. ${q[2]}</div>`});$('#sc').textContent=`Điểm: ${r}/${READ.q.length}`;clearT()}},
+
+write(){S.last='write';let k=S.wk||2;
+$('#v').innerHTML=`<h1>Writing</h1><div class="tabs" id="pt"><button data-k="1">Task 1</button><button data-k="2">Task 2</button></div>
+<div class="card"><p id="pm"></p><p>Thời gian: <b id="tm">00:00</b> · Số từ: <b id="wc">0</b> <span class="mut" id="mn"></span></p><textarea id="ed" aria-label="Bài viết"></textarea>
+<p><button class="btn" id="sv">Lưu bản nháp</button> <button class="btn g" id="ai">Nhận xét bằng AI</button> <span id="ms" class="mut" role="status"></span></p></div>
+<div class="card"><h2>Gợi ý dàn ý (Task 2)</h2><p class="mut">Mở bài: paraphrase đề + nêu quan điểm · Thân bài 1: quan điểm thứ nhất + ví dụ · Thân bài 2: quan điểm thứ hai + ví dụ · Kết bài: tóm tắt và khẳng định ý kiến.</p></div>`;
+const load=()=>{$('#pm').textContent=WR[k];$('#mn').textContent='(tối thiểu '+(k==1?150:250)+' từ)';$('#ed').value=(S.dr||{})[k]||'';document.querySelectorAll('#pt button').forEach(b=>b.classList.toggle('on',b.dataset.k==k));cnt()};
+const cnt=()=>$('#wc').textContent=($('#ed').value.trim().match(/\S+/g)||[]).length;
+timer($('#tm'),0,true);load();
+$('#pt').onclick=e=>{if(e.target.dataset.k){k=+e.target.dataset.k;S.wk=k;save();load()}};
+const sv=()=>{S.dr=S.dr||{};S.dr[k]=$('#ed').value;save();$('#ms').textContent='Đã lưu lúc '+new Date().toLocaleTimeString()};
+$('#ed').oninput=()=>{cnt();clearTimeout(window._d);window._d=setTimeout(sv,800)};$('#sv').onclick=sv;
+$('#ai').onclick=()=>{$('#ms').textContent='Chưa khả dụng: chấm Writing bằng AI cần dịch vụ AI qua backend. Tôi không tạo điểm giả.'}},
+
+vocab(){S.last='vocab';S.box=S.box||{};let i=0,flip=false;const due=()=>VOC.filter(w=>(S.box[w[0]]?.due||0)<=Date.now());
+const draw=()=>{const d=due();if(!d.length){$('#fc').innerHTML='<b>Đã ôn xong các từ đến hạn.</b><span class="mut">Quay lại sau để ôn tiếp.</span>';$('#ac').hidden=true;return}
+const w=d[i%d.length];$('#fc').innerHTML=flip?`<b>${w[2]}</b><span class="mut">${w[3]}</span>`:`<b style="font-size:22px">${w[0]}</b><span class="mut">${w[1]}</span><button class="btn g" id="sp">Nghe phát âm</button>`;$('#ac').hidden=!flip;
+const b=$('#sp');if(b)b.onclick=e=>{e.stopPropagation();const u=new SpeechSynthesisUtterance(w[0]);u.lang='en-GB';speechSynthesis.speak(u)};$('#fc').dataset.w=w[0]};
+$('#v').innerHTML=`<h1>Từ vựng – chủ đề Environment</h1><p class="mut">Bấm thẻ để lật. Ôn theo kiểu lặp lại ngắt quãng (hộp Leitner đơn giản).</p><div class="card fc" id="fc" tabindex="0" role="button" aria-label="Lật thẻ"></div><div id="ac" hidden><button class="btn g" data-g="0">Chưa nhớ</button> <button class="btn" data-g="1">Đã nhớ</button></div>`;
+$('#fc').onclick=()=>{flip=!flip;draw()};$('#fc').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();flip=!flip;draw()}};
+$('#ac').onclick=e=>{const g=e.target.dataset.g;if(g==null)return;const w=$('#fc').dataset.w,b=S.box[w]||{n:0};b.n=g==1?b.n+1:0;b.due=Date.now()+(g==1?[1,3,7,14,30][Math.min(b.n-1,4)]*864e5:6e4);S.box[w]=b;save();flip=false;draw()};draw()},
+
+road(){const R=[['Đã hoàn thành (bản này)','Dashboard, Listening Part 1, Speaking Part 1–3 với ghi âm, Reading TFNG, Writing có đếm từ và lưu nháp, Flashcard, chế độ sáng/tối, lưu cục bộ.'],['Cần backend / API','Đăng nhập, đồng bộ dữ liệu (Supabase), lưu bản ghi âm, chấm Writing/Speaking bằng AI, AI Tutor, trang Admin phân quyền.'],['Chưa làm trong bản này','Listening Part 2–4 và file audio thật, nhiều dạng câu hỏi Reading, Mock Test, Study Plan, Analytics chi tiết, Landing page, tiếng Anh/Việt.'],['Bước tiếp theo','Chuyển sang Next.js + TypeScript + Tailwind + shadcn/ui, tách component theo Design System, thêm Supabase Auth.']];
+$('#v').innerHTML='<h1>Lộ trình & trạng thái tính năng</h1>'+R.map(r=>`<div class="card"><h2>${r[0]}</h2><p>${r[1]}</p></div>`).join('')}};
+let rec=null;go(S.view&&V[S.view]?S.view:'dash');
+</script>
+</body>
+</html>
